@@ -8,9 +8,101 @@ import AboutMe from '../components/AboutMe.astro';
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://martincvikyr.cz/#website",
+      "url": "https://martincvikyr.cz/",
+      "name": "Martin Cvikýř – Videotvorba",
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://martincvikyr.cz/#business",
+      "name": "Martin Cvikýř – Svatební a firemní videografie",
+      "url": "https://martincvikyr.cz/",
+      "image": "https://martincvikyr.cz/martin-foto.png",
+      "logo": "https://martincvikyr.cz/logo.png",
+      "description": "Profesionální svatební kameraman, natáčení nemovitostí a certifikované letecké záběry dronem v Královéhradeckém kraji a po celé České republice.",
+      "telephone": "+420605314457",
+      "email": "info@martincvikyr.cz",
+      "priceRange": "$$",
+      "sameAs": [
+        "https://www.instagram.com/martincvikyr.video/",
+        "https://www.facebook.com/share/1KX2jLvK9k/?mibextid=wwXIfr"
+      ],
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Královéhradecký kraj" },
+        { "@type": "City", "name": "Hradec Králové" },
+        { "@type": "Country", "name": "Česká republika" }
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Svatební video a svatební kameraman"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Foto a video dokumentace nemovitostí"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Certifikované letecké záběry dronem"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Vendula & Lukáš – Svatební video",
+      "description": "Ukázka svatebního videa od kameramana Martina Cvikýře.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/bgeBnafrxUo/hqdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/bgeBnafrxUo",
+      "contentUrl": "https://www.youtube.com/watch?v=bgeBnafrxUo"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Tereza & Michal – Zkrácené svatební video",
+      "description": "Ukázka zkráceného svatebního videoklipu od Martina Cvikýře.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Gz46PPxW2R4/hqdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/Gz46PPxW2R4",
+      "contentUrl": "https://www.youtube.com/watch?v=Gz46PPxW2R4"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Apartmány Arnika – Video nemovitosti",
+      "description": "Videoprohlídka a prezentace nemovitosti Apartmány Arnika.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/zgm8dy1qCkI/hqdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/zgm8dy1qCkI",
+      "contentUrl": "https://www.youtube.com/watch?v=zgm8dy1qCkI"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Nadhled & Atmosféra – Dronové záběry",
+      "description": "Ukázka leteckých záběrů dronem od Martina Cvikýře.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Q10mHEweoU8/hqdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/Q10mHEweoU8",
+      "contentUrl": "https://www.youtube.com/watch?v=Q10mHEweoU8"
+    }
+  ]
+};
 ---
 
-<Layout title="Martin Cvikýř | Profesionální svatební videa">
+<Layout
+  title="Martin Cvikýř | Svatební kameraman, nemovitosti a drony"
+  description="Profesionální svatební kameraman a videoprodukce v Královéhradeckém kraji a po celé ČR. Natáčení svateb, videoprohlídky nemovitostí a letecké záběry dronem."
+  structuredData={structuredData}
+>
   <Header />
   
   <main>

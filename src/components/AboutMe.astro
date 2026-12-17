@@ -1,12 +1,20 @@
 ---
 // Personal About Me component - Martin's personal section
+import { Picture } from 'astro:assets';
+import martinFoto from '../assets/martin-foto.png';
 ---
 
 <section id="o-mne" class="section aboutme-section">
   <div class="container aboutme-container">
 
     <div class="aboutme-image fade-in">
-      <img src="/martin-foto.png" alt="Martin Cvikýř při natáčení svatby" class="martin-photo" />
+      <Picture
+        src={martinFoto}
+        formats={['avif', 'webp']}
+        alt="Martin Cvikýř při natáčení svatby"
+        class="martin-photo"
+        loading="lazy"
+      />
     </div>
 
     <div class="aboutme-content fade-in delay-1">
